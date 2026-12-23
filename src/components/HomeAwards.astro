@@ -87,20 +87,20 @@ const awards = [
   .xyh-awards.is-ready:not(.is-static) .xyh-awards-track{display:flex;width:max-content;will-change:transform}
   .xyh-awards.is-ready:not(.is-static) .xyh-awards-rail{display:flex;flex:0 0 auto;align-items:stretch;padding-right:var(--award-gap)!important}
   .xyh-awards.is-ready:not(.is-static) .xyh-award-card{flex:0 0 var(--award-card-width);width:var(--award-card-width)}
-  .xyh-award-card{min-width:0;border:1px solid #dce1e9;border-radius:8px;overflow:hidden;background:#fff}
-  .xyh-award-image{position:relative;height:262px;display:flex;align-items:center;justify-content:center;padding:27px 34px;background:#f7f8fa;border-bottom:1px solid #e8ecf2}
+  .xyh-award-card{min-width:0;border-top:1px solid var(--line);background:#fff}
+  .xyh-award-image{position:relative;height:262px;display:flex;align-items:center;justify-content:center;padding:27px 34px;background:var(--lean-paper)}
   .xyh-award-image img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
-  .xyh-award-copy{padding:24px 25px 28px}
-  .xyh-award-issuer{font-size:11px;line-height:1.6;color:#637087;min-height:36px}
-  .xyh-awards .xyh-award-copy h3{font-size:20px;line-height:1.4;letter-spacing:-.02em;margin-top:9px;min-height:56px;color:#102950}
-  .xyh-award-description{font-size:14px;line-height:1.85;color:#526078;margin-top:16px!important}
+  .xyh-award-copy{padding:22px 0 26px}
+  .xyh-award-issuer{font-size:13px;line-height:1.5;color:var(--muted);min-height:36px}
+  .xyh-awards .xyh-award-copy h3{font-size:23px;line-height:1.21;letter-spacing:-.035em;margin-top:10px;min-height:56px;color:var(--ink)}
+  .xyh-award-description{font-size:16px;line-height:1.55;color:var(--muted);margin-top:16px!important}
   @media(max-width:1050px){.xyh-awards.xyh-recognition{--award-columns:2}.xyh-award-image{height:250px}}
   @media(max-width:640px){
     .xyh-awards.xyh-recognition{--award-columns:1;--award-gap:18px;padding:30px 0 45px}
     .xyh-awards-heading{gap:18px;align-items:flex-start;margin-bottom:25px;flex-wrap:wrap}
     .xyh-awards-heading h2{max-width:100%}
     .xyh-award-image{height:245px;padding:28px}
-    .xyh-award-copy{padding:21px 23px 26px}
+    .xyh-award-copy{padding:18px 0 22px}
     .xyh-award-issuer,.xyh-awards .xyh-award-copy h3{min-height:0}
     .xyh-awards .xyh-award-copy h3{font-size:20px}
   }

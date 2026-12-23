@@ -1,0 +1,200 @@
+/* Shared reading layout for factory, quality, project and company pages.
+   Each page keeps its own figures, forms, tables and print rules. */
+@media screen {
+  main > :is(.qc-page, .qs-page, .testing-page, .incoming-page, .appearance-page, .training-page,
+      .pe-page, .ip-page, .about-page, .activities-page, .rfq-page) {
+    --column-gap: clamp(32px, 5vw, 86px);
+    --intro-space: clamp(32px, 4.15vw, 66px);
+    --topic-size: clamp(1.9rem, 3.22vw, 3rem);
+    --page-size: clamp(2.6rem, 4.68vw, 4.375rem);
+    --measure: clamp(2.6rem, 4vw, 3.875rem);
+    --sheet: #edf2f9;
+    color: var(--lean-ink);
+    font: 16px/1.65 var(--lean-font);
+  }
+  main .qc-page { --qc-ink: var(--lean-ink); --qc-muted: var(--lean-muted); --qc-line: var(--lean-rule); }
+  main .qs-page { --qs-ink: var(--lean-ink); --qs-muted: var(--lean-muted); --qs-line: var(--lean-rule); }
+  main .testing-page { --pt-ink: var(--lean-ink); --pt-muted: var(--lean-muted); --pt-line: var(--lean-rule); }
+  main .incoming-page { --iqc-ink: var(--lean-ink); --iqc-muted: var(--lean-muted); --iqc-line: var(--lean-rule); }
+  main .training-page { --training-muted: var(--lean-muted); --training-line: var(--lean-rule); }
+  main .pe-page { --pe-ink: var(--lean-ink); --pe-muted: var(--lean-muted); --pe-line: var(--lean-rule); --pe-surface: var(--lean-paper); }
+  main .ip-page { --ip-ink: var(--lean-ink); --ip-muted: var(--lean-muted); --ip-line: var(--lean-rule); }
+  main .about-page { --about-ink: var(--lean-ink); --about-muted: var(--lean-muted); --about-line: var(--lean-rule); }
+  main :is(.activities-page, .activity-highlights) { --activity-navy: var(--lean-ink); --activity-muted: var(--lean-muted); --activity-border: var(--lean-rule); }
+
+  main :is(.qc-container, .qs-container, .pt-container, .iqc-container, .inspection-container, .training-container,
+      .pe-container, .ip-container, .about-container, .activity-container, .rfq-container) {
+    width: var(--lean-frame);
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+  main > div > :is(.qc-hero, .qs-hero, .pt-hero, .iqc-hero, .inspection-hero, .training-hero, .ip-hero,
+      .pe-hero, .about-hero, .activity-hero, .activity-story-hero) {
+    background: var(--intro-color, white);
+    border-bottom: 1px solid var(--lean-rule);
+    padding-top: 0;
+  }
+  main :is(.qc-breadcrumb, .qs-breadcrumb, .pt-breadcrumb, .iqc-breadcrumb, .inspection-breadcrumb,
+      .training-breadcrumb, .pe-breadcrumb, .ip-breadcrumb, .about-breadcrumb, .activity-breadcrumb) {
+    padding-block: 17px clamp(26px, 2.9vw, 46px);
+    margin: 0;
+    color: var(--lean-muted);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  main nav[class*="-breadcrumb"] ol { margin: 0; padding: 0; font: inherit; color: inherit; gap: 2px 10px; align-items: baseline; }
+  main nav[class*="-breadcrumb"] ol a { display: inline-block; padding-block: 6px; }
+  main nav[class*="-breadcrumb"] a:hover { color: var(--lean-blue); text-decoration: underline; }
+
+  main > div :is(.qc-hero-grid, .qs-hero-grid, .pt-hero-grid, .iqc-hero-grid, .training-hero-grid,
+      .inspection-hero-grid, .ip-hero-grid, .about-hero-grid, .activity-hero-grid) {
+    display: grid;
+    grid-template-columns: var(--intro-columns, minmax(0, 1.06fr) minmax(0, 1fr));
+    column-gap: var(--column-gap);
+    padding-block: 0 var(--intro-space);
+    align-items: center;
+  }
+  main > div :is(.qc-hero-grid, .qs-hero-grid, .pt-hero-grid, .iqc-hero-grid, .training-hero-grid,
+      .inspection-hero-grid, .ip-hero-grid, .about-hero-grid, .activity-hero-grid) > * { min-width: 0; }
+  main .qc-page .qc-hero, main .testing-page .pt-hero { padding-bottom: 0; }
+  main :is(.qc-page, .qs-page, .testing-page, .incoming-page, .appearance-page, .training-page,
+      .pe-page, .ip-page, .activities-page, .rfq-page) h1,
+  main .about-hero-copy .about-hero-statement {
+    margin: 0 0 24px;
+    max-width: 100%;
+    color: var(--lean-ink);
+    font: 700 var(--page-size)/1.025 var(--lean-font);
+    letter-spacing: -.06em;
+    text-wrap: balance;
+  }
+  main > div :is(.qc-lead, .qs-lead, .pt-lead, .iqc-lead, .inspection-lead, .training-lead, .ip-lead, .pe-lead,
+      .about-hero-intro, .activity-lead, .visit-lead) {
+    max-width: 46ch;
+    font-size: clamp(19px, 1.5vw, 23px);
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: -.026em;
+    color: var(--lean-ink);
+    text-wrap: pretty;
+  }
+  main > div :is(.qc-intro, .qs-intro, .pt-intro, .iqc-intro, .inspection-intro, .training-intro, .ip-intro,
+      .about-hero-history, .activity-intro) {
+    max-width: 60ch;
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 400;
+    letter-spacing: -.005em;
+    color: var(--lean-muted);
+    text-wrap: pretty;
+  }
+  main > div :is(.qc-eyebrow, .qs-eyebrow, .pt-eyebrow, .iqc-eyebrow, .training-eyebrow, .inspection-eyebrow,
+      .pe-eyebrow, .ip-eyebrow, .activity-eyebrow, .about-eyebrow, .rfq-eyebrow) {
+    font-size: 12px;
+    line-height: 1.45;
+    font-weight: 700;
+    letter-spacing: .075em;
+  }
+  main :is(.qc-hero, .qs-hero, .pt-hero, .inspection-hero, .training-hero, .iqc-hero, .ip-hero) [class$="-eyebrow"] {
+    margin: 0 0 18px;
+    color: var(--lean-blue);
+  }
+  main :is(.qc-page, .qs-page, .testing-page, .incoming-page, .appearance-page, .training-page, .pe-page,
+      .ip-page, .about-page, .activities-page) :is(h2, h3) { text-wrap: pretty; }
+  main :is(.qc-heading, .qc-split, .qs-heading, .qs-split, .pt-heading, .inspection-heading, .training-heading, .iqc-heading,
+      .ip-section-heading, .about-section-heading, .activity-section-heading, .pe-section, .pe-team) h2,
+  main :is(.qc-section, .qs-section, .pt-section, .iqc-section, .training-section, .inspection-section, .about-section) > h2 {
+    font-weight: 700;
+    font-size: var(--topic-size);
+    letter-spacing: -.048em;
+    line-height: 1.08;
+  }
+  main :is(.qc-section, .qs-section, .pt-section, .iqc-section, .inspection-section, .training-section,
+      .pe-section, .ip-section, .about-section) { padding-block: var(--lean-space); border-color: var(--lean-rule); }
+
+  /* The two action types keep the same outline and position across page families. */
+  main > div :is(.qc-actions, .qs-actions, .pt-actions, .iqc-hero-actions, .inspection-hero-actions, .about-actions, .ip-actions) {
+    display: flex;
+    gap: 14px 26px;
+    flex-flow: row wrap;
+    align-items: center;
+    margin-top: 30px;
+  }
+  main > div :is(.qc-button, .qs-button, .pt-button, .iqc-button, .training-button, .inspection-button,
+      .pe-button, .ip-button, .about-button, .activity-button, .inspection-hero-actions > a:first-child, .inspection-project-action > a.inline-flex) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    max-width: 100%;
+    min-height: 48px;
+    padding: 13px 20px;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    color: white;
+    background: var(--lean-red);
+    font: 700 15px/1.4 var(--lean-font);
+    letter-spacing: -.01em;
+    text-decoration: none;
+    transform: none;
+  }
+  main > div :is(.qc-button, .qs-button, .pt-button, .iqc-button, .training-button, .inspection-button,
+      .pe-button, .ip-button, .about-button, .activity-button, .inspection-hero-actions > a:first-child, .inspection-project-action > a.inline-flex):hover {
+    color: white;
+    background: #b71922;
+    transform: none;
+    box-shadow: none;
+  }
+  main :is(.qc-actions, .qs-actions, .pt-actions, .iqc-hero-actions, .inspection-hero-actions, .about-actions, .ip-actions) > a + a {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding-block: 9px;
+    color: var(--lean-blue);
+    border-bottom: 1px solid currentColor;
+    border-radius: 0;
+    font-size: 15px;
+    line-height: 1.35;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: -.01em;
+  }
+  main :is(.qc-actions, .qs-actions, .pt-actions, .iqc-hero-actions, .inspection-hero-actions, .about-actions, .ip-actions) > a + a:hover { box-shadow: inset 0 -1px currentColor; }
+  main > div :is(.qc-hero-foot, .qs-hero-foot, .about-identity-line, .activity-hero-bottom) {
+    margin-top: 0;
+    border-color: var(--lean-rule);
+    gap: 12px 36px;
+    padding-block: 22px;
+    color: var(--lean-muted);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  main > div :is(.qc-project, .qs-project, .pt-project, .iqc-project, .inspection-project, .training-cta, .pe-inquiry) {
+    background: var(--lean-paper);
+    color: var(--lean-ink);
+    padding-block: var(--lean-space);
+  }
+  @media (max-width: 899px) {
+    main > :is(.qc-page, .qs-page, .testing-page, .incoming-page, .appearance-page, .training-page,
+        .pe-page, .ip-page, .about-page, .activities-page, .rfq-page) {
+      --page-size: clamp(2.15rem, 10.4vw, 3.875rem);
+      --topic-size: clamp(1.875rem, 7.6vw, 2.625rem);
+    }
+    main > div :is(.qc-hero-grid, .qs-hero-grid, .pt-hero-grid, .iqc-hero-grid, .training-hero-grid,
+        .inspection-hero-grid, .ip-hero-grid, .about-hero-grid, .activity-hero-grid) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+    main nav[class*="-breadcrumb"] { padding-block: 12px 24px; font-size: 13px; }
+    main > div :is(.qc-hero-foot, .qs-hero-foot, .about-identity-line, .activity-hero-bottom) { gap: 10px 24px; padding-block: 18px; }
+  }
+  @media (max-width: 599px) {
+    main :is(.qc-page, .qs-page, .testing-page, .incoming-page, .appearance-page, .training-page, .pe-page,
+        .ip-page, .activities-page, .rfq-page) h1, main .about-hero-copy .about-hero-statement { margin-bottom: 18px; }
+    main > div :is(.qc-actions, .qs-actions, .pt-actions, .iqc-hero-actions, .inspection-hero-actions, .about-actions, .ip-actions) { margin-top: 22px; gap: 10px 20px; }
+    main > div :is(.qc-eyebrow, .qs-eyebrow, .pt-eyebrow, .iqc-eyebrow, .training-eyebrow, .inspection-eyebrow,
+        .pe-eyebrow, .ip-eyebrow, .activity-eyebrow, .about-eyebrow, .rfq-eyebrow) { font-size: 11px; }
+  }
+}

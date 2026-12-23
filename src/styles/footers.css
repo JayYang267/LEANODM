@@ -1,0 +1,106 @@
+/* The home, project and reference footers have different sets of links. */
+.home-footer, .technical-footer, .site-footer {
+  padding-block: clamp(38px, 4.5vw, 76px) 24px;
+  color: var(--lean-muted);
+  background: #fff;
+  border-top: 1px solid var(--lean-rule);
+  font: 15px/1.5 var(--lean-font);
+  overflow-wrap: anywhere;
+}
+.home-footer-container, .technical-footer-inner, .site-footer-inner {
+  width: var(--lean-frame);
+  margin-inline: auto;
+}
+.home-footer-grid, .technical-footer-grid, .site-footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 36px clamp(20px, 3vw, 52px);
+  align-items: start;
+}
+.technical-footer-grid { grid-template-columns: 1.25fr 1fr 1.12fr .93fr 1.16fr; }
+.site-footer-grid { grid-template-columns: 1.35fr .85fr 1.1fr 1fr .9fr .88fr; gap: 32px var(--lean-gap); }
+.site-footer-services { display: contents; }
+.home-footer-brand, .technical-footer-brand, .site-footer-brand { max-width: 34ch; }
+.home-footer-brand > a:first-child, .technical-brand, .site-footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+:is(.home-footer-brand, .technical-brand, .site-footer-logo) .brand-wordmark { width: 126px; }
+:is(.home-footer-brand a, .technical-brand, .site-footer-logo) > img { width: 30px; height: 30px; }
+.home-footer-email, .technical-factory { display: inline-block; margin-top: 14px; }
+.home-footer-email { color: var(--lean-blue); text-decoration: underline; text-underline-offset: 4px; }
+.home-footer h2, .technical-footer h2, .site-footer h3 {
+  color: var(--lean-ink);
+  margin-bottom: 13px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+.technical-footer-grid ul + h2, .site-footer-grid ul + nav { margin-top: 28px; }
+:is(.home-footer, .technical-footer, .site-footer) li a {
+  display: block;
+  width: fit-content;
+  min-height: 32px;
+  padding-block: 6px;
+  line-height: 1.35;
+}
+:is(.home-footer, .technical-footer, .site-footer) a:hover {
+  color: var(--lean-blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.technical-footer-contact, .site-footer-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  background: var(--lean-red);
+  padding: 13px 16px;
+  min-height: 46px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.technical-footer-contact { margin-top: 20px; }
+.technical-footer .technical-footer-contact:hover, .site-footer .site-footer-contact:hover {
+  color: white;
+  background: #b91b22;
+  text-decoration: none;
+}
+.home-footer-bottom, .technical-footer-bottom, .site-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px 20px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--lean-rule);
+  margin-top: clamp(32px, 4vw, 64px);
+  padding-top: 22px;
+  font-size: 14px;
+}
+@media (max-width: 1179px) {
+  .technical-footer-grid, .site-footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .technical-footer-brand { grid-column: 1 / -1; max-width: 60ch; }
+  .technical-footer-project { grid-column: 1 / -1; border-top: 1px solid var(--lean-rule); padding-top: 28px; }
+  .technical-footer-project p { max-width: 56ch; }
+}
+@media (max-width: 819px) {
+  .home-footer-grid, .technical-footer-grid, .site-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 18px;
+  }
+  .site-footer-brand, .home-footer-brand, .site-footer-grid > :last-child, .technical-footer-grid > nav:last-of-type { grid-column: 1 / -1; }
+  .technical-footer-grid > nav:last-of-type ul { columns: 2; column-gap: 18px; }
+  .technical-footer-grid li { break-inside: avoid; }
+  :is(.home-footer, .technical-footer, .site-footer) li a { padding-block: 10px; min-height: 44px; }
+  .home-footer h2, .technical-footer h2, .site-footer h3 { font-size: 16px; margin-bottom: 6px; }
+  .site-footer-subgroup { margin-top: 14px; }
+}
+@media (max-width: 479px) {
+  .home-footer, .technical-footer, .site-footer { font-size: 14px; }
+}
+@media (max-width: 349px) {
+  .home-footer-grid, .technical-footer-grid, .site-footer-grid { grid-template-columns: 1fr; }
+  .technical-footer-grid > nav:last-of-type ul { columns: auto; }
+}

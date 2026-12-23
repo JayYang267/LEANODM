@@ -2,7 +2,7 @@
 // are private. Certification status is user-supplied, not independently verified.
 export const homeCopy = {
   welcome: 'Welcome to LEANODM',
-  title: 'Custom Plastic & Electronic Product Lean Manufacturing',
+  title: 'Custom Educational Electronic Toys Lean Manufacturing',
   intro: 'LeanODM develops and mass-produces products tailored to your needs through lean manufacturing.',
   history: 'Since 1988',
   experience: 'Nearly 40 years of electronics manufacturing experience',
@@ -35,10 +35,6 @@ export const certificationItems = [
   { name: 'SIRIM', active: false, image: '/brand/certifications/sirim.png' },
 ] as const;
 
-export const productScope = [
-  { name: 'Toys', icon: 'blocks', href: '/products/plastic-electronic-toys/' },
-  { name: 'Consumer electronics', icon: 'cpu', href: '/products/plastic-electronic-products/' },
-];
 export const customerTypes = [
   { title: 'Entrepreneurs', text: 'For individual founders starting with a product idea. We help define requirements, develop the design and build prototypes to prepare your product for mass production.', icon: 'lightbulb' },
   { title: 'Startups', text: 'For startup teams taking a concept or prototype into production. We support design refinement, testing and production planning to help prepare plastic and electronic products for mass production.', icon: 'layers' },

@@ -1,3 +1,16 @@
+.xyh-work-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 14px 5vw;
+  margin-bottom: clamp(28px, 3.5vw, 52px);
+}
+.xyh-work-heading .xyh-eyebrow { grid-column: 1 / -1; }
+.xyh-work-intro { max-width: 42ch; font-size: clamp(17px, 1.35vw, 21px); color: var(--muted); line-height: 1.5; }
+.xyh-work-actions { margin-top: 26px; }
+@media (max-width: 760px) {
+  .xyh-work-heading { grid-template-columns: minmax(0, 1fr); }
+}
 /* One expanded step and four directly selectable previews; no carousel controls. */
 .xyh-work .xyh-steps {
   display: grid;
@@ -13,8 +26,8 @@
   min-width: 0;
   min-height: 450px;
   padding: 20px;
-  border: 1px solid #d9e3f1;
-  background: #f7f9fd;
+  border-top: 1px solid var(--line);
+  background: #f8f9f9;
 }
 
 .xyh-work .xyh-steps > li::after {
@@ -30,9 +43,9 @@
   place-items: center;
   width: 42px;
   height: 42px;
-  background: var(--blue);
-  color: #fff;
-  font-size: 21px;
+  color: var(--blue);
+  font-size: 30px;
+  letter-spacing: -.055em;
   line-height: 1;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -153,7 +166,7 @@
 
 .xyh-work .xyh-step-option-summary {
   color: #4b5f7c;
-  font-size: 12.5px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -202,7 +215,7 @@
 
   .xyh-work [data-workflow-ready] > li {
     flex: 1 1 0;
-    min-height: 600px;
+    min-height: 520px;
     padding-inline: 16px;
     cursor: pointer;
     transition: flex-grow 340ms cubic-bezier(.2, .7, .2, 1),
@@ -212,12 +225,13 @@
   .xyh-work [data-workflow-ready] > li.is-active {
     flex-grow: 2.55;
     border-color: var(--blue);
-    background: #eaf2fd;
+    box-shadow: inset 0 2px var(--blue);
+    background: #f0f4fc;
   }
 
   .xyh-work [data-workflow-ready] .xyh-step-heading {
-    font-size: clamp(11.5px, .94vw, 14px);
-    white-space: nowrap;
+    font-size: clamp(14px, 1.05vw, 17px);
+    text-wrap: pretty;
   }
 
   .xyh-work [data-workflow-ready] .is-active .xyh-step-heading {
@@ -247,7 +261,7 @@
   .xyh-work .xyh-steps {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
-    max-width: 760px;
+    max-width: none;
     margin-inline: auto;
   }
 
@@ -262,7 +276,8 @@
 
   .xyh-work [data-workflow-ready] > li.is-active {
     border-color: var(--blue);
-    background: #eaf2fd;
+    box-shadow: inset 0 2px var(--blue);
+    background: #f0f4fc;
   }
 
   .xyh-work .xyh-step-number {

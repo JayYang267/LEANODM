@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("../");
 
 @theme {
   --color-primary-50: #fff1f2;
@@ -29,13 +29,35 @@
 /* Smooth scrolling */
 html {
   @apply scroll-smooth;
-  --lean-global-header-height: 72px;
-  --lean-page-header-height: 56px;
+  --lean-font: Arial, Helvetica, sans-serif;
+  --lean-gutter: clamp(18px, 5vw, 80px);
+  --lean-frame: min(1296px, 100% - 2 * var(--lean-gutter));
+  --lean-gap: clamp(16px, 1.8vw, 28px);
+  --lean-space: clamp(48px, 6vw, 94px);
+  --lean-ink: #171e26;
+  --lean-muted: #45505a;
+  --lean-blue: #183ba3;
+  --lean-red: #e62129;
+  --lean-paper: #f7f6f1;
+  --lean-rule: #d3d7d5;
+  --lean-title: clamp(2.125rem, 5.05vw, 4.75rem);
+  --lean-section: clamp(2rem, 3.48vw, 3.375rem);
+  --lean-global-header-height: 66px;
+  --lean-page-header-height: 50px;
   --lean-anchor-offset: calc(var(--lean-global-header-height) + var(--lean-page-header-height) + 16px);
 }
 
+@media (min-width: 640px) {
+  html { --lean-global-header-height: 72px; }
+}
 @media (min-width: 1120px) {
-  html { --lean-global-header-height: 80px; }
+  html { --lean-global-header-height: 80px; --lean-page-header-height: 54px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+@media (max-width: 639px) {
+  html { --lean-title: clamp(2.125rem, 10.5vw, 3.375rem); }
 }
 
 /* One offset keeps every technical-page anchor clear of both sticky bars. */

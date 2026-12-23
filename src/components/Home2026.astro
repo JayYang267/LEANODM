@@ -7,9 +7,8 @@ import ManufacturingEras from './HomeManufacturingEras.astro';
 import HomeAwards from './HomeAwards.astro';
 import HomeWorkflowIllustration from './HomeWorkflowIllustration.astro';
 import HomeIpProductScene from './HomeIpProductScene.astro';
-import HomeCapabilityIcon from './HomeCapabilityIcon.astro';
 import { SITE } from '../config/site';
-import { homeCopy, certificationItems, productScope, customerTypes, workflowSteps, testimonials, homeFaqs } from '../data/home';
+import { homeCopy, certificationItems, customerTypes, workflowSteps, testimonials, homeFaqs } from '../data/home';
 import benesse from '../assets/home/partners/benesse.png';
 import bandai from '../assets/home/partners/bandai.png';
 import beiens from '../assets/home/partners/beiens.png';
@@ -28,7 +27,6 @@ import brandScene from '../assets/home/customer-roles/ip-background-v8/player-bl
 import brandIdentityScene from '../assets/home/customer-roles/brand-abstract-v5.png';
 import procurementScene from '../assets/home/customer-roles/procurement-abstract-v5.png';
 import '../styles/home-2026.css';
-import '../styles/home-capabilities.css';
 import '../styles/home-customers.css';
 import '../styles/home-workflow.css';
 import '../styles/home-factory-video.css';
@@ -37,8 +35,8 @@ import '../styles/home-partners.css';
 import '../styles/home-value.css';
 import '../styles/home-layout.css';
 
-const title = 'Custom Plastic & Electronic Manufacturing | LEANODM';
-const description = 'Custom plastic and electronic product development and mass production through lean manufacturing. Educational toys, gifts and souvenirs, IP stationery, and consumer electronics.';
+const title = `${homeCopy.title} | LEANODM`;
+const description = 'Explore how Xinyinhai develops and manufactures custom educational electronic toys, from plastic molding and electronics assembly to product testing.';
 const canonical = new URL('/', SITE.url).href;
 const heroImage = { src: '/media/home-factory/factory-poster.webp', options: { width: 1920, height: 1080 } };
 const experience = homeCopy.experience.split('40');
@@ -113,17 +111,12 @@ const schema = {
       <p class="xyh-factory-dialog-caption">A look at Xinyinhai’s workshops and production processes.<span><a href="/media/home-factory/factory-tour-soft-1080p.mp4" data-factory-film-source target="_blank" rel="noopener">Open video <Icon name="arrow-up-right" /></a><a href="/media/home-factory/factory-tour-soft-4k.mp4" data-factory-film-source target="_blank" rel="noopener">Watch in 4K <Icon name="arrow-up-right" /></a></span></p>
     </dialog>
 
-    <section class="xyh-section xyh-scope" aria-labelledby="scope-title"><div class="xyh-wrap">
-      <div class="xyh-section-heading"><h2 id="scope-title">Product Capabilities</h2><span class="xyh-section-rule" aria-hidden="true"></span></div>
-      <ul class="xyh-scope-grid">{productScope.map(item => <li><a class="xyh-scope-link" href={item.href}><div class="xyh-scope-art" aria-hidden="true"><HomeCapabilityIcon name={item.icon} /></div><h3>{item.name}</h3></a></li>)}</ul>
-    </div></section>
-
     <section class="xyh-section xyh-customers" aria-labelledby="customers-title"><div class="xyh-wrap">
       <div class="xyh-section-heading"><h2 id="customers-title">Who Is Our Lean ODM Approach For?</h2></div>
       <div class="xyh-customer-intro">
         <p>Lean manufacturing helps us deliver consistently high-quality products while saving customers the time and expense of building their own development and production teams. A dependable manufacturing partner also helps reduce defects, warranty claims and recalls that can erode consumer trust, damage brand value and create legal exposure.</p>
       </div>
-      <div class="xyh-audience-layout" data-home-customers>{customerTypes.map((item, index) => <div class="xyh-audience-item" style={`--customer-row: ${index + 1}`} data-customer-item>
+      <div class="xyh-audience-layout" style={`--customer-count: ${customerTypes.length}`} data-home-customers>{customerTypes.map((item, index) => <div class="xyh-audience-item" style={`--customer-row: ${index + 1}`} data-customer-item>
         <button class="xyh-audience-trigger" type="button" id={`customer-type-${index + 1}`} aria-controls={`customer-detail-${index + 1}`} aria-expanded="true" data-customer-trigger>
           <span>{item.title}</span><span class="xyh-audience-indicator" aria-hidden="true"></span>
         </button>
@@ -206,17 +199,6 @@ const schema = {
   <HomeFooter slot="footer" />
   <noscript><style>.xyh-ticker-window{overflow:visible;mask-image:none}.xyh-ticker-track{width:100%;display:block}.xyh-ticker-track>ul{width:100%;min-width:0;flex-wrap:wrap;justify-content:center;gap:20px!important}</style></noscript>
 </BaseLayout>
-
-<style>
-  .xyh-scope-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .xyh-scope-link { display: block; color: inherit; text-decoration: none; }
-  .xyh-scope-link:is(:hover, :focus-visible) .xyh-scope-art { border-bottom-color: var(--blue); }
-  .xyh-scope-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 7px; }
-  @media (max-width: 540px) {
-    .xyh-scope-grid { grid-template-columns: 1fr; }
-    .xyh-scope-art { height: 190px; }
-  }
-</style>
 
 <script>
   import { initFactoryVideo } from '../scripts/home-factory-video';

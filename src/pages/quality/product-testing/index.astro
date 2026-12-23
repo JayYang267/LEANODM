@@ -49,13 +49,14 @@ const schema = {
             <p class="pt-intro">Explore Xinyinhai’s planned checks for safety, function, durability and packaging. Read the method, applicable stage and evaluation criteria together.</p>
             <div class="pt-actions"><a class="pt-button" href="#test-library">Explore all 39 test projects <span aria-hidden="true">↓</span></a><a class="pt-text-link" href="#plan-overview">How to read the plan ↗</a></div>
           </div>
-          <div class="pt-plan-panel">
-            <div class="pt-panel-label"><span>FROM THE TEST PLAN</span><span>TN · PP</span></div>
-            <h2>High temperature &amp; humidity</h2>
-            <dl class="pt-hero-values"><div><dt>Temperature</dt><dd>60 <span>°C</span></dd></div><div><dt>Humidity</dt><dd>90 <span>%</span></dd></div><div><dt>Exposure</dt><dd>100 <span>h</span></dd></div></dl>
-            <ol class="pt-mini-sequence"><li><span>01</span>Powered-on exposure</li><li><span>02</span>1 h at room temperature</li><li><span>03</span>10 min operation for electronics</li></ol>
-            <div class="pt-panel-note"><p>Other products: normal operation after recovery. Paper picture-book / synthetic-paper sound-button portions: <strong>40 °C / 75% humidity</strong>.</p><p>Evaluate operation, assembled parts and appearance.</p><a href="#high-temperature-humidity">Read the complete entry ↗</a></div>
-          </div>
+          <article class="pt-count-example">
+            <p class="pt-eyebrow">REPEATED OPERATION / T1 · T2 · TN · PP</p>
+            <h2>A count with a stated basis</h2>
+            <p class="pt-formula">Uses per month × months of use × 3</p>
+            <p>The source uses this safety-factor relationship for switch and button durability. For switches it lists <strong>2,700</strong> spring-contact operations and <strong>3,600</strong> slide-switch operations; the button count is <span class="pt-count-value"><strong>5,400</strong>.</span></p>
+            <p>Evaluation: normal function afterward. The usage inputs are not supplied.</p>
+            <a href="#switch-durability">Switch method ↗</a><a href="#button-durability">Button method ↗</a>
+          </article>
         </div>
         <p class="pt-plan-status"><strong>Plan reference.</strong> These are planned methods and criteria, not completed test records. Conditions belong to the individual test and product variant.</p>
       </div>
@@ -79,7 +80,13 @@ const schema = {
           <p class="pt-cycle-note">The paper / synthetic-paper variant states <strong>40 °C / 75% humidity</strong> without identifying the substituted segment. Confirm the variant before use. After testing, operation, internal/external assembly and appearance must show no abnormality. <a href="#temperature-cycling">Full test entry ↗</a></p>
         </div>
         <div class="pt-example-grid">
-          <article><p class="pt-eyebrow">REPEATED OPERATION / T1 · T2 · TN · PP</p><h3>A count with a stated basis</h3><p class="pt-formula">Uses per month × months of use × 3</p><p>The source uses this safety-factor relationship for switch and button durability. For switches it lists <strong>2,700</strong> spring-contact operations and <strong>3,600</strong> slide-switch operations; the button count is <strong>5,400</strong>.</p><p>Evaluation: normal function afterward. The usage inputs are not supplied.</p><a href="#switch-durability">Switch method ↗</a><a href="#button-durability">Button method ↗</a></article>
+          <div class="pt-plan-panel">
+            <div class="pt-panel-label"><span>FROM THE TEST PLAN</span><span>TN · PP</span></div>
+            <h3>High temperature &amp; humidity</h3>
+            <dl class="pt-hero-values"><div><dt>Temperature</dt><dd>60 <span>°C</span></dd></div><div><dt>Humidity</dt><dd>90 <span>%</span></dd></div><div><dt>Exposure</dt><dd>100 <span>h</span></dd></div></dl>
+            <ol class="pt-mini-sequence"><li><span>01</span>Powered-on exposure</li><li><span>02</span>1 h at room temperature</li><li><span>03</span>10 min operation for electronics</li></ol>
+            <div class="pt-panel-note"><p>Other products: normal operation after recovery. Paper picture-book / synthetic-paper sound-button portions: <strong>40 °C / 75% humidity</strong>.</p><p>Evaluate operation, assembled parts and appearance.</p><a href="#high-temperature-humidity">Read the complete entry ↗</a></div>
+          </div>
           <article><p class="pt-eyebrow">OUTER-CARTON LOAD / PP</p><h3>A load tied to carton height</h3><p class="pt-formula">N = 3.5 m ÷ carton height<br />Top load = (N − 1) × carton weight</p><p>Apply across the entire top at <strong>40 °C / 90% humidity for 100 hours</strong>, then recover for <strong>1 hour</strong>. Carton and color-box length/depth changes must remain <strong>within 5%</strong>.</p><p>Function, appearance, strength and electrical checks also apply. The source gives no rounding rule for N.</p><a href="#carton-load">Read all conditions and criteria ↗</a></article>
         </div>
       </section>

@@ -1,0 +1,226 @@
+/* One alignment for the wordmark, page index and content. The menus use native
+   details; their summary contains both the text and the disclosure mark. */
+.lean-global-header, .technical-header {
+  position: sticky;
+  z-index: 70;
+  top: 0;
+  background: #fff;
+  border-bottom: 1px solid var(--lean-rule);
+  color: var(--lean-ink);
+  font: 15px/1.35 var(--lean-font);
+}
+.lean-global-inner, .technical-header-inner {
+  position: relative;
+  width: var(--lean-frame);
+  min-height: calc(var(--lean-global-header-height) - 1px);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.lean-global-brand { display: inline-flex; gap: 7px; align-items: center; min-height: 44px; }
+.lean-global-brand > img { width: 34px; height: 34px; object-fit: contain; }
+.lean-global-brand .brand-wordmark { width: 138px; }
+:is(.lean-global-header, .technical-header) :is(a, summary) { text-decoration: none; }
+:is(.lean-global-header, .technical-header) :is(a, summary):focus-visible {
+  outline: 2px solid var(--lean-blue);
+  outline-offset: 2px;
+}
+:is(.lean-global-header, .technical-header) summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+}
+:is(.lean-global-header, .technical-header) summary::-webkit-details-marker { display: none; }
+.lean-global-desktop, .lean-global-actions, .technical-desktop-nav { display: none; }
+.lean-global-mobile > summary, .technical-mobile-menu > summary { font-size: 14px; font-weight: 600; }
+.lean-global-mobile > summary svg { width: 22px; height: 22px; }
+.lean-global-mobile[open] > summary, .technical-mobile-menu[open] > summary { color: var(--lean-blue); }
+.lean-global-panel, .technical-mobile-panel, .lean-quality-panel {
+  position: absolute;
+  top: 100%;
+  left: calc(-1 * var(--lean-gutter));
+  right: calc(-1 * var(--lean-gutter));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  max-height: calc(100dvh - var(--lean-global-header-height));
+  padding: 8px var(--lean-gutter) 24px;
+  border-block: 1px solid var(--lean-rule);
+  background: white;
+  box-shadow: 0 16px 26px #121a220d;
+  scrollbar-width: thin;
+}
+.lean-global-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  height: calc(100dvh - var(--lean-global-header-height));
+  align-content: start;
+  padding-bottom: max(32px, env(safe-area-inset-bottom));
+}
+.lean-global-panel > a, .lean-mobile-quality > a, .lean-mobile-quality > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 52px;
+  padding-block: 8px;
+  color: var(--lean-ink);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+.lean-global-panel > :not(:first-child, .lean-global-contact) { border-top: 1px solid var(--lean-rule); }
+.lean-global-panel > a.lean-global-contact { margin-top: 20px; }
+.lean-global-header .lean-global-contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 23px;
+  background: var(--lean-red);
+  color: white;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -.015em;
+  white-space: nowrap;
+}
+.lean-global-header .lean-global-contact:hover { background: #be1720; }
+.lean-global-header .lean-global-panel a[aria-current] { color: var(--lean-blue); }
+.lean-quality-menu > summary > span { display: inline-flex; font: 18px/.9 Arial, sans-serif; transform: translateY(-3px); }
+.lean-quality-menu[open] > summary > span { transform: translateY(3px) rotate(180deg); }
+.technical-mobile-menu[open] > summary svg { transform: rotate(180deg); }
+.lean-quality-panel > a { display: block; min-height: 44px; padding: 12px; }
+
+/* A single index of destinations, with the same rhythm in both menu types. */
+.lean-module-heading { display: none; }
+.lean-business-heading { margin-bottom: 12px; }
+.lean-module-title, .lean-business-title { font-size: 17px; font-weight: 700; letter-spacing: -.025em; }
+.lean-module-overview { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; }
+.lean-module-overview svg { width: 18px; height: 18px; color: var(--lean-blue); }
+.lean-module-intro, .lean-business-intro { color: var(--lean-muted); font-size: 14px; margin-top: 4px; }
+.lean-business-grid, .lean-module-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 30px;
+  padding-bottom: 12px;
+}
+.lean-business-card, .lean-module-card {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 16px;
+  gap: 13px;
+  align-content: start;
+  min-height: 44px;
+  height: 100%;
+  padding-block: 15px;
+  border-top: 1px solid var(--lean-rule);
+}
+.lean-business-icon, .lean-module-icon, .lean-business-arrow, .lean-module-arrow {
+  color: var(--lean-blue);
+  padding-top: 2px;
+}
+:is(.lean-business-icon, .lean-module-icon) svg { width: 20px; height: 20px; }
+:is(.lean-business-arrow, .lean-module-arrow) svg { width: 16px; height: 16px; }
+.lean-business-label, .lean-module-label { font-size: 16px; font-weight: 700; letter-spacing: -.02em; }
+.lean-business-description, .lean-module-description {
+  display: block;
+  margin-top: 5px;
+  color: var(--lean-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.lean-business-current, .lean-module-current { display: block; font-size: 12px; margin-top: 6px; }
+:is(.lean-module-card, .lean-business-card, .lean-module-overview, .lean-guides-links a, .lean-quality-panel > a):is(:hover, :focus-visible, [aria-current]) {
+  color: var(--lean-blue);
+  border-color: currentColor;
+}
+.lean-cooperation-guides { padding-block: 12px; border-top: 1px solid var(--lean-rule); }
+.lean-guides-label { color: var(--lean-muted); font-size: 14px; }
+.lean-guides-links a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; font-size: 14px; }
+.lean-guides-links a span { color: var(--lean-blue); }
+
+.technical-header { top: var(--lean-global-header-height); z-index: 60; }
+.technical-header-inner { min-height: calc(var(--lean-page-header-height) - 1px); }
+.technical-section-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 6px;
+  color: var(--lean-blue);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -.02em;
+}
+.technical-mobile-menu { flex: none; }
+.technical-mobile-panel { max-height: calc(100dvh - var(--lean-global-header-height) - var(--lean-page-header-height)); }
+.technical-mobile-panel > a, .technical-desktop-nav > a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 8px;
+  font-size: 14px;
+}
+.technical-mobile-panel > a + a { border-top: 1px solid var(--lean-rule); }
+:is(.technical-mobile-panel, .technical-desktop-nav) > a:hover { color: var(--lean-blue); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 639px) {
+  .lean-global-brand > img { width: 28px; height: 28px; }
+  .lean-global-brand .brand-wordmark { width: 116px; }
+  .technical-section-label, .technical-mobile-menu > summary { font-size: 13px; }
+  .technical-header-inner { gap: 8px; }
+}
+@media (min-width: 640px) {
+  .lean-business-grid, .lean-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lean-guides-links { display: flex; align-items: center; flex-wrap: wrap; gap: 0 22px; }
+}
+@media (min-width: 1120px) {
+  .lean-global-mobile, .technical-mobile-menu { display: none; }
+  .lean-global-desktop, .lean-global-actions, .lean-global-secondary { display: flex; align-items: center; gap: 16px; }
+  .lean-global-desktop { align-self: stretch; align-items: stretch; gap: clamp(19px, 2.15vw, 36px); }
+  .lean-global-desktop > a, .lean-global-secondary > a, .lean-quality-menu > summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    height: 100%;
+    gap: 5px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -.018em;
+    white-space: nowrap;
+  }
+  .lean-global-desktop > a:is([aria-current], :hover, :focus-visible),
+  .lean-quality-menu:is(.is-active, [open], :focus-within, :hover) > summary,
+  .lean-global-secondary > a:hover {
+    color: var(--lean-blue);
+    box-shadow: inset 0 -2px currentColor;
+  }
+  .lean-global-desktop :is(summary, a):focus-visible { outline-offset: -2px; }
+  .lean-quality-panel {
+    left: 50%;
+    right: auto;
+    width: min(816px, 100%);
+    max-height: calc(100dvh - var(--lean-global-header-height) - 12px);
+    transform: translateX(-50%);
+    padding: 0 30px;
+    border: 1px solid var(--lean-rule);
+  }
+  .lean-modular-panel-wide { width: min(1040px, 100%); }
+  .lean-module-heading, .lean-business-heading { display: block; padding: 20px 0; margin: 0; }
+  .lean-module-title, .lean-business-title { font-size: 23px; letter-spacing: -.04em; }
+  .lean-module-grid-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lean-business-card, .lean-module-card { padding-block: 20px; }
+  .lean-cooperation-guides { display: flex; align-items: center; gap: 30px; }
+  .technical-desktop-nav {
+    display: flex;
+    align-items: center;
+    justify-content: safe flex-end;
+    gap: clamp(14px, 1.85vw, 32px);
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding-inline: 3px;
+  }
+  .technical-desktop-nav > a { white-space: nowrap; }
+  .technical-desktop-nav > a:focus-visible { outline-offset: -2px; }
+}
