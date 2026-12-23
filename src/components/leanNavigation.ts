@@ -29,7 +29,7 @@ export const inquiryHrefForPage = (pathname: string) =>
 
 export const leanPrimaryNavigation: readonly LeanNavigationItem[] = [
   { label: 'ODM & OEM', href: '/customization/' },
-  { label: 'Products', href: '/products/' },
+  { label: 'Case Studies', href: CASE_STUDIES_PATH },
   { label: 'Capabilities', href: '/manufacturing/', overview: true },
   { label: 'Quality', href: '/quality/', overview: true },
   { label: 'About', href: '/about/', overview: true },
@@ -66,7 +66,6 @@ export const leanAboutNavigation: readonly LeanNavigationCardItem[] = [
 ];
 
 export const leanSecondaryNavigation: readonly LeanNavigationItem[] = [
-  { label: 'Case Studies', href: CASE_STUDIES_PATH, secondary: true },
   { label: 'Resources', href: '/resources/', secondary: true },
 ];
 
